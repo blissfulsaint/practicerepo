@@ -1,4 +1,4 @@
-import type { PokemonDetailItem } from "./PokemonCardList";
+import type { PokemonDetailItem } from "../hooks/usePokemon";
 
 interface PokemonDetailsProps {
   pokemon: PokemonDetailItem

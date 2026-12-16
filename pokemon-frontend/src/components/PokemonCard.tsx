@@ -1,6 +1,6 @@
 import Favorite from "./Favorite";
 
-import type { PokemonDetailItem } from "./PokemonCardList";
+import type { PokemonDetailItem } from "../hooks/usePokemon";
 
 import classes from './PokemonCard.module.css';
 
