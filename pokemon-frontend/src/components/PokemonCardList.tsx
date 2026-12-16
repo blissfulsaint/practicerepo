@@ -1,9 +1,11 @@
 import PokemonCard from "./PokemonCard";
 import Header from "./Header";
+import Modal from "./Modal";
 import { useEffect, useState } from "react";
 import type { ChangeEvent } from "react";
 
 import classes from './PokemonCardList.module.css';
+import PokemonDetails from "./PokemonDetails";
 
 interface PokemonListItem {
   name: string,
@@ -16,7 +18,7 @@ export interface PokemonDetailItem {
   height: number,
   weight: number,
   sprite: string,
-  type: string,
+  types: {type: {name: string}}[],
   favorite: boolean
 }
 
@@ -24,6 +26,7 @@ export default function PokemonCardList() {
   const [pokemonList, setPokemonList] = useState<PokemonDetailItem[]>([]);
   const [search, setSearch] = useState('');
   const [displayFavorites, setDisplayFavorites] = useState(false);
+  const [selectedPokemonId, setSelectedPokemonId] = useState<number | null>(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -42,7 +45,7 @@ export default function PokemonCardList() {
             height: detailedPokemonData.height,
             weight: detailedPokemonData.weight,
             sprite: detailedPokemonData.sprites.front_default,
-            type: detailedPokemonData.types[0].type.name,
+            types: detailedPokemonData.types,
             favorite: false
           }
         }));
@@ -77,11 +80,23 @@ export default function PokemonCardList() {
     setDisplayFavorites(show);
   }
 
+  function handleDisplayDetails(targetId: number) {
+    setSelectedPokemonId(targetId);
+  }
+
+  function unselectPokemonId() {
+    setSelectedPokemonId(null);
+  }
+
   const filteredPokemonList = pokemonList.filter(
     pokemon => pokemon.name.toLowerCase().includes(search.toLowerCase()) && (!displayFavorites || pokemon.favorite)
   );
 
   const favoritesCount = pokemonList.filter(pokemon => pokemon.favorite).length
+
+  const selectedPokemon = pokemonList.find(
+    pokemon => pokemon.id === selectedPokemonId
+  )
 
   return (
     <>
@@ -92,11 +107,16 @@ export default function PokemonCardList() {
       {!loading ? (
         <div className={classes.cardList}>
           {filteredPokemonList.map(pokemon => {
-            return <PokemonCard pokemon={pokemon} key={pokemon.id} onToggleFavorite={() => toggleFavorite(pokemon.id)} favorite={pokemon.favorite} />
+            return <PokemonCard pokemon={pokemon} key={pokemon.id} onToggleFavorite={() => toggleFavorite(pokemon.id)} onDisplayDetails={() => handleDisplayDetails(pokemon.id)} favorite={pokemon.favorite} />
           })}
         </div>
       ) : (
         <p>Catching Pokemon...</p>
+      )}
+      {selectedPokemon && (
+        <Modal onClose={unselectPokemonId}>
+          <PokemonDetails pokemon={selectedPokemon} />
+        </Modal>
       )}
     </>
   )
