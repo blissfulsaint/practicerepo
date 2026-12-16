@@ -3,7 +3,6 @@ import Header from "./Header";
 import Modal from "./Modal";
 import { useState } from "react";
 import type { ChangeEvent } from "react";
-import type { PokemonDetailItem } from "../hooks/usePokemon";
 
 import classes from './PokemonCardList.module.css';
 import PokemonDetails from "./PokemonDetails";
