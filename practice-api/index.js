@@ -17,6 +17,11 @@ app.get('/', (req, res) => {
     res.send('Hello world!');
 });
 
+app.post('/', (req, res) => {
+    console.log(req);
+    names.push(req.body);
+})
+
 app.get('/users', (req, res) => {
     res.json(users);
 })

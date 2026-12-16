@@ -1,0 +1,24 @@
+.filterButtons {
+  display: flex;
+  border: 1px solid gray;
+  border-radius: .5rem;
+  padding: .2rem;
+  gap: .5rem;
+  width: fit-content;
+  height: 42px;
+  margin: auto;
+}
+
+.filterButtons button {
+  background: transparent;
+  color: #aaa;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.filterButtons button.active {
+  background: #454750;
+  color: white;
+}

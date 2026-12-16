@@ -1,0 +1,9 @@
+.search {
+  padding: .5rem;
+  font-size: 1.2rem;
+  background-color: transparent;
+  border: 2px solid gray;
+  border-radius: .5rem;
+  max-width: 15rem;
+  margin: 1rem auto;
+}

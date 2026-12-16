@@ -1,0 +1,12 @@
+.card {
+  border: 1px solid gray;
+  border-radius: .5rem;
+  width: fit-content;
+  padding: 1rem;
+}
+
+.cardHeader {
+  display: grid;
+  grid-template-columns: auto 16px;
+  text-align: left;
+}
